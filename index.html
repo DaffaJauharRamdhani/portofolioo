@@ -1,0 +1,974 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DAFFA JAUHAR RAMDHANI | Personal Portfolio</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        /* GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #fff8fb;
+            color: #71354f;
+        }
+
+        .section-padding {
+            min-height: 85vh;
+            padding: 120px 0 90px;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #b66b8c;
+            margin-bottom: 15px;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            padding: 18px 0;
+            border-bottom: 1px solid #f0d5e2;
+            background: #fff8fb !important;
+        }
+
+        .navbar-brand {
+            font-size: 20px;
+            color: #71354f !important;
+        }
+
+        .navbar-brand span {
+            color: #d66b9c;
+        }
+
+        .nav-link {
+            color: #71354f !important;
+            font-size: 14px;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #d66b9c !important;
+            font-weight: bold;
+        }
+
+        /* HOME */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            background: linear-gradient(
+                135deg,
+                #fff8fb,
+                #fce8f1
+            );
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-label {
+            font-size: 12px;
+            letter-spacing: 4px;
+            font-weight: bold;
+            color: #b66b8c;
+            margin-bottom: 25px;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(40px, 6vw, 75px);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 25px;
+            color: #71354f;
+        }
+
+        .hero-content h1 span {
+            color: #d66b9c;
+        }
+
+        .hero-description {
+            max-width: 550px;
+            color: #856477;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-buttons .btn {
+            padding: 13px 25px;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        /* FOTO HOME */
+        .home-photo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .home-photo {
+            width: 100%;
+            max-width: 380px;
+            height: 430px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 25px;
+            border: 8px solid #ffffff;
+            box-shadow: 0 18px 45px rgba(113, 53, 79, 0.15);
+        }
+
+        /* BUTTON */
+        .btn-dark {
+            background: #d66b9c !important;
+            border-color: #d66b9c !important;
+            color: #ffffff !important;
+        }
+
+        .btn-dark:hover {
+            background: #71354f !important;
+            border-color: #71354f !important;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-dark {
+            color: #71354f !important;
+            border-color: #d66b9c !important;
+        }
+
+        .btn-outline-dark:hover {
+            background: #d66b9c !important;
+            color: #ffffff !important;
+            transform: translateY(-3px);
+        }
+
+        /* SECTION HEADING */
+        .section-heading {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 55px;
+        }
+
+        .section-heading h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: #71354f;
+        }
+
+        .section-heading p:last-child {
+            color: #856477;
+            line-height: 1.7;
+        }
+
+        /* FEATURE */
+        .feature-card {
+            height: 100%;
+            padding: 35px;
+            border: 1px solid #f0d5e2;
+            border-radius: 12px;
+            transition: 0.3s;
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(113, 53, 79, 0.04);
+        }
+
+        .feature-card:hover {
+            border-color: #d66b9c;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(113, 53, 79, 0.10);
+        }
+
+        .feature-number {
+            font-size: 13px;
+            font-weight: bold;
+            color: #d66b9c;
+            margin-bottom: 30px;
+        }
+
+        .feature-card h4 {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #71354f;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: #856477;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* ABOUT */
+        .about-section {
+            background: #fce8f1;
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: 45px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            color: #71354f;
+        }
+
+        /* FOTO TENTANG SAYA */
+        .about-photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 50%;
+            border: 7px solid #ffffff;
+            box-shadow: 0 10px 30px rgba(113, 53, 79, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .about-description {
+            color: #856477;
+            line-height: 1.9;
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        .about-information {
+            max-width: 500px;
+            margin: auto;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.65);
+            padding: 10px 25px;
+            border-radius: 12px;
+        }
+
+        .information-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0d5e2;
+        }
+
+        .information-item:last-child {
+            border-bottom: none;
+        }
+
+        .information-item span {
+            color: #b66b8c;
+            font-size: 14px;
+        }
+
+        .information-item strong {
+            font-size: 14px;
+            text-align: right;
+            color: #71354f;
+        }
+
+        /* PORTFOLIO */
+        .portfolio-section {
+            background: linear-gradient(
+                180deg,
+                #fff8fb 0%,
+                #fce8f1 100%
+            );
+        }
+
+        .portfolio-section .section-heading h2 {
+            color: #71354f;
+        }
+
+        .portfolio-card {
+            height: 100%;
+            border: 1px solid #f0d5e2;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: 0.35s;
+            background: #ffffff;
+            box-shadow: 0 8px 25px rgba(113, 53, 79, 0.06);
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            border-color: #d66b9c;
+            box-shadow: 0 18px 35px rgba(113, 53, 79, 0.15);
+        }
+
+        .portfolio-preview {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .portfolio-preview span {
+            font-size: 35px;
+            font-weight: 800;
+            letter-spacing: 5px;
+            color: #71354f;
+        }
+
+        .preview-one {
+            background: linear-gradient(
+                135deg,
+                #fff0f6,
+                #f7d5e5
+            );
+        }
+
+        .preview-two {
+            background: linear-gradient(
+                135deg,
+                #fce8f1,
+                #efc2d8
+            );
+        }
+
+        .preview-three {
+            background: linear-gradient(
+                135deg,
+                #f5dce8,
+                #e8b5cd
+            );
+        }
+
+        .portfolio-info {
+            padding: 28px;
+            background: #ffffff;
+        }
+
+        .portfolio-category {
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #d66b9c;
+            margin-bottom: 12px;
+        }
+
+        .portfolio-info h4 {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #71354f;
+        }
+
+        .portfolio-info p:last-child {
+            color: #856477;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+
+        /* TESTIMONIAL */
+        .testimonial-section {
+            background: linear-gradient(
+                135deg,
+                #71354f,
+                #a64f78
+            );
+            color: #ffffff;
+        }
+
+        .testimonial-content {
+            max-width: 750px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .testimonial-section .section-label {
+            color: #f6c9dc;
+        }
+
+        .testimonial-content h2 {
+            font-size: clamp(30px, 5vw, 50px);
+            font-weight: bold;
+            line-height: 1.4;
+            margin-bottom: 25px;
+            color: #ffffff;
+        }
+
+        .testimonial-description {
+            color: #f6dce8;
+            line-height: 1.8;
+        }
+
+        .testimonial-line {
+            width: 50px;
+            height: 2px;
+            background: #f6c9dc;
+            margin: 35px auto;
+        }
+
+        .testimonial-author {
+            font-size: 14px;
+            color: #f6dce8;
+        }
+
+        /* FOOTER */
+        .footer-section {
+            background: #fff8fb;
+            padding: 45px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding-bottom: 30px;
+        }
+
+        .footer-content h3 {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #71354f;
+        }
+
+        .footer-content h3 span {
+            color: #d66b9c;
+        }
+
+        .footer-content p {
+            font-size: 13px;
+            color: #b66b8c;
+            margin-bottom: 0;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            color: #71354f;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #d66b9c;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #f0d5e2;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            font-size: 12px;
+            color: #b66b8c;
+            margin-bottom: 0;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 110px 0 70px;
+            }
+
+            .hero-section {
+                text-align: center;
+            }
+
+            .hero-content {
+                margin: auto;
+            }
+
+            .hero-content h1 {
+                letter-spacing: -1px;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .home-photo {
+                max-width: 280px;
+                height: 320px;
+                margin-top: 40px;
+            }
+
+            .section-heading h2 {
+                font-size: 30px;
+            }
+
+            .about-content h2 {
+                font-size: 35px;
+            }
+
+            .about-photo {
+                width: 170px;
+                height: 170px;
+            }
+
+            .information-item {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .information-item strong {
+                text-align: left;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="#home">
+                DAFFA JAUHAR RAMDHANI<span>.</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMenu">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#keunggulan">Keunggulan</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tentang">Tentang Saya</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#portfolio">Portfolio</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#testimoni">Testimoni</a>
+                    </li>
+
+                </ul>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HOME -->
+    <section id="home" class="hero-section">
+
+        <div class="container">
+
+            <div class="row align-items-center g-5">
+
+                <div class="col-lg-7">
+
+                    <div class="hero-content">
+
+                        <p class="hero-label">
+                            MAHASISWA TEKNIK INFORMATIKA
+                        </p>
+
+                        <h1>
+                            Membangun Ide<br>
+                            Menjadi <span>Karya.</span>
+                        </h1>
+
+                        <p class="hero-description">
+                            Selamat datang di website portofolio saya.
+                            Tempat untuk mengenal diri saya, melihat kemampuan,
+                            serta karya yang telah saya kembangkan
+                            dalam bidang teknologi dan desain digital.
+                        </p>
+
+                        <div class="hero-buttons">
+
+                            <a href="#portfolio" class="btn btn-dark">
+                                Lihat Portofolio
+                            </a>
+
+                            <a href="#tentang" class="btn btn-outline-dark">
+                                Tentang Saya
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5">
+
+                    <div class="home-photo-wrapper">
+
+                        <img src="p.jpg"
+                             alt="Foto profil"
+                             class="home-photo">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section id="keunggulan" class="section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="section-label">KEUNGGULAN</p>
+
+                <h2>Hal yang Saya Kembangkan</h2>
+
+                <p>
+                    Kemampuan dan pengetahuan yang terus saya
+                    pelajari untuk berkembang di bidang teknologi.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+
+                        <div class="feature-number">01</div>
+
+                        <h4>Web Development</h4>
+
+                        <p>
+                            Mempelajari dan membangun website menggunakan
+                            HTML, CSS, JavaScript, serta Bootstrap.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+
+                        <div class="feature-number">02</div>
+
+                        <h4>UI / UX Design</h4>
+
+                        <p>
+                            Mengembangkan tampilan website yang menarik,
+                            sederhana, dan mudah digunakan.
+                        </p>
+
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="feature-card">
+
+                        <div class="feature-number">03</div>
+
+                        <h4>Problem Solving</h4>
+
+                        <p>
+                            Melatih pola pikir logis dan kreatif
+                            untuk menemukan solusi dari suatu masalah.
+                        </p>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TENTANG SAYA -->
+    <section id="tentang" class="about-section section-padding">
+
+        <div class="container">
+
+            <div class="about-content">
+
+                <p class="section-label">TENTANG SAYA</p>
+
+                <img src="p.jpg"
+                     alt="Foto Daffa Jauhar Ramdhani"
+                     class="about-photo">
+
+                <h2>
+                    Mengenal Saya<br>
+                    Lebih Dekat.
+                </h2>
+
+                <p class="about-description">
+                    Saya adalah mahasiswa Teknik Informatika
+                    yang memiliki ketertarikan pada dunia teknologi,
+                    pengembangan website, dan desain digital.
+                    Saya senang mempelajari hal baru, mengembangkan
+                    kemampuan, serta mengubah ide menjadi sebuah karya.
+                </p>
+
+                <div class="about-information">
+
+                    <div class="information-item">
+                        <span>Nama</span>
+                        <strong>Daffa Jauhar Ramdhani</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Pendidikan</span>
+                        <strong>Teknik Informatika</strong>
+                    </div>
+
+                    <div class="information-item">
+                        <span>Hobi</span>
+                        <strong>Olahraga dan Musik</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="portfolio-section section-padding">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <p class="section-label">PORTFOLIO</p>
+
+                <h2>Karya yang Saya Buat</h2>
+
+                <p>
+                    Berikut beberapa proyek dan karya yang menjadi
+                    bagian dari proses belajar serta pengembangan
+                    kemampuan saya di bidang teknologi.
+                </p>
+
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Portfolio 1 -->
+                <div class="col-md-4">
+                    <div class="portfolio-card">
+
+                        <div class="portfolio-preview preview-one">
+                            <span>WEB</span>
+                        </div>
+
+                        <div class="portfolio-info">
+
+                            <p class="portfolio-category">WEBSITE</p>
+
+                            <h4>Personal Website</h4>
+
+                            <p>
+                                Website pribadi yang dirancang untuk
+                                menampilkan profil, informasi diri,
+                                dan karya secara menarik.
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Portfolio 2 -->
+                <div class="col-md-4">
+                    <div class="portfolio-card">
+
+                        <div class="portfolio-preview preview-two">
+                            <span>QUIZ</span>
+                        </div>
+
+                        <div class="portfolio-info">
+
+                            <p class="portfolio-category">APLIKASI</p>
+
+                            <h4>Aplikasi Kuis</h4>
+
+                            <p>
+                                Aplikasi pembelajaran interaktif
+                                berbasis website untuk membantu
+                                proses belajar menjadi lebih menarik.
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Portfolio 3 -->
+                <div class="col-md-4">
+                    <div class="portfolio-card">
+
+                        <div class="portfolio-preview preview-three">
+                            <span>SYSTEM</span>
+                        </div>
+
+                        <div class="portfolio-info">
+
+                            <p class="portfolio-category">SISTEM</p>
+
+                            <h4>Sistem Informasi</h4>
+
+                            <p>
+                                Pengembangan sistem informasi
+                                sebagai solusi untuk membantu
+                                pengelolaan data secara terstruktur.
+                            </p>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TESTIMONI -->
+    <section id="testimoni" class="testimonial-section section-padding">
+
+        <div class="container">
+
+            <div class="testimonial-content">
+
+                <p class="section-label">MOTIVASI</p>
+
+                <h2>
+                    "Karya yang baik dimulai
+                    dari ide sederhana."
+                </h2>
+
+                <p class="testimonial-description">
+                    Terus belajar, terus berkembang,
+                    dan jangan berhenti menciptakan sesuatu.
+                </p>
+
+                <div class="testimonial-line"></div>
+
+                <p class="testimonial-author">
+                    — Catatan Perjalanan
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer-section">
+
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div>
+                    <h3>DAFFA JAUHAR RAMDHANI<span>.</span></h3>
+                    <p>Personal Portfolio</p>
+                </div>
+
+                <div class="footer-links">
+                    <a href="#home">Home</a>
+                    <a href="#tentang">Tentang</a>
+                    <a href="#portfolio">Portfolio</a>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © 2026 Daffa Jauhar Ramdhani. Dibuat dengan Bootstrap.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>
